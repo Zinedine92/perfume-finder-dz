@@ -7,6 +7,7 @@
 <style>
   body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 0 auto; padding: 1.5rem; line-height: 1.7; }
   button { display: block; width: 100%; margin: .5rem 0; padding: .9rem; font: inherit; border: 1px solid #888; border-radius: .6rem; background: transparent; color: inherit; cursor: pointer; }
+  .wa { display: block; margin: .5rem 0; padding: .9rem; border-radius: .6rem; background: #0b6e4f; color: #fff; text-align: center; text-decoration: none; }
   :root { color-scheme: light dark; }
 </style>
 </head>
@@ -34,6 +35,11 @@ function render() {
     el("h2", "عائلتك: " + first.name);
     el("p", "نوتات تقدر تجربها: " + first.notes);
     el("p", "خيار ثاني: " + second.name);
+    const link = el("a", "اسألنا في واتساب");
+    link.href = "https://wa.me/213793906707?text=" + encodeURIComponent("السلام، درت الاختبار وطلعلي عطر " + first.name + "، واش عندكم؟");
+    link.className = "wa";
+    link.target = "_blank";
+    link.rel = "noopener";
     el("button", "عاود الاختبار").onclick = () => { answers = []; render(); };
   }
 }
