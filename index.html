@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار العطر المناسب</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 0 auto; padding: 1.5rem; line-height: 1.7; }
+  button { display: block; width: 100%; margin: .5rem 0; padding: .9rem; font: inherit; border: 1px solid #888; border-radius: .6rem; background: transparent; color: inherit; cursor: pointer; }
+  :root { color-scheme: light dark; }
+</style>
+</head>
+<body>
+<h1>أي عطر يناسبك؟</h1>
+<main id="app"></main>
+<script src="families.js"></script>
+<script>
+const app = document.getElementById("app");
+let answers = [];
+function el(tag, text) {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  app.appendChild(node);
+  return node;
+}
+function render() {
+  app.textContent = "";
+  const q = QUESTIONS[answers.length];
+  if (q) {
+    el("h2", q.text);
+    q.options.forEach((o, i) => { el("button", o.label).onclick = () => { answers.push(i); render(); }; });
+  } else {
+    const [first, second] = rank(answers).map((k) => FAMILIES[k]);
+    el("h2", "عائلتك: " + first.name);
+    el("p", "نوتات تقدر تجربها: " + first.notes);
+    el("p", "خيار ثاني: " + second.name);
+    el("button", "عاود الاختبار").onclick = () => { answers = []; render(); };
+  }
+}
+render();
+</script>
+</body>
+</html>
